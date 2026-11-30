@@ -22,7 +22,7 @@ export function aeoFailed(report, failOn) {
 }
 
 const cell = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\s*\n\s*/g, ' ');
-export const reportLink = (url) => `https://llms.ink/report/?url=${encodeURIComponent(url)}`;
+export const reportLink = (url) => `https://llms.ink/aeo-audit/?url=${encodeURIComponent(url)}`;
 export const aeoMarker = (url) => `<!-- llms-txt-action:aeo:${url} -->`;
 
 /** Markdown lines: counts, then a table of the fail and warn checks with their fixes, then the rest collapsed. */
@@ -34,7 +34,7 @@ export function reportMarkdown(url, report, { limit = COMMENT_LIMIT } = {}) {
   const lines = [
     `### Agent's-eye view of ${report.url ?? url}`,
     '',
-    `${ICON.fail} **${fail} failed** · ${ICON.warn} **${warn} warnings** · ${ICON.pass} ${pass} passed · ${ICON.info} ${info} notes — [full report](${reportLink(report.url ?? url)})${report.checkedAt ? `, checked ${report.checkedAt}` : ''}`,
+    `${ICON.fail} **${fail} failed** · ${ICON.warn} **${warn} warnings** · ${ICON.pass} ${pass} passed · ${ICON.info} ${info} notes — [Full AEO audit on llms.ink](${reportLink(report.url ?? url)})${report.checkedAt ? `, checked ${report.checkedAt}` : ''}`,
     '',
   ];
   if (problems.length) {
@@ -101,7 +101,7 @@ export function fixFiles(report, { dir = '', repoFiles = [] } = {}) {
 /** The autofix pull request's body. */
 export function fixBody(url, applied, skipped) {
   const lines = [
-    `Fixes from the [llms.ink](https://llms.ink) agent's-eye report of ${url} ([full report](${reportLink(url)})):`,
+    `Fixes from the [llms.ink](https://llms.ink) AEO audit of ${url} ([Full AEO audit](${reportLink(url)})):`,
     '',
     ...applied.map((c) => `- \`${c.path}\` — ${c.fix.summary} (${c.sectionTitle ?? c.section}: ${c.title})`),
     '',

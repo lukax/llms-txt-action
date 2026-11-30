@@ -331,7 +331,7 @@ async function aeoMode({ inputs, env, deps, log, annotate, summary, outputs, git
         outputs['issue-url'] = issue.html_url;
         log(`Issue: ${issue.html_url}`);
       } else if (open) {
-        await gh.commentOn(open.number, `Every check passes now${r.checkedAt ? ` (checked ${r.checkedAt})` : ''}: [full report](${reportLink(r.url ?? inputs.url)}).`);
+        await gh.commentOn(open.number, `Every check passes now${r.checkedAt ? ` (checked ${r.checkedAt})` : ''}: [Full AEO audit](${reportLink(r.url ?? inputs.url)}).`);
         await gh.updateIssue(open.number, { state: 'closed', state_reason: 'completed' });
         outputs['issue-url'] = open.html_url;
         log(`Closed: ${open.html_url}`);

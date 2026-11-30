@@ -63,7 +63,7 @@ test('aeo: calls GET /api/v0/report, annotates fail and warn checks, summary tab
   assert.doesNotMatch(r.stdout, /ClaudeBot gets the page::/, 'passes are not annotated');
   assert.match(r.summary, /### Agent's-eye view of https:\/\/acme\.test\//);
   assert.match(r.summary, /\*\*1 failed\*\* · ⚠️ \*\*3 warnings\*\*/);
-  assert.match(r.summary, /\[full report\]\(https:\/\/llms\.ink\/report\/\?url=https%3A%2F%2Facme\.test%2F\)/);
+  assert.match(r.summary, /\[Full AEO audit on llms\.ink\]\(https:\/\/llms\.ink\/aeo-audit\/\?url=https%3A%2F%2Facme\.test%2F\)/);
   // Pipes in details are escaped; the fail row comes before the warnings.
   assert.match(r.summary, /disallows \/ for OAI-SearchBot \\\| ChatGPT/);
   assert.ok(r.summary.indexOf('OAI-SearchBot blocked') < r.summary.indexOf('No Vary'));

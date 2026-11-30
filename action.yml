@@ -1,5 +1,5 @@
 name: Generate llms.txt with llms.ink
-description: Generate and check llms.txt, report what AI agents see on your site, fix it in PRs, ping IndexNow and keep dependency docs current, with llms.ink.
+description: Generate and check llms.txt, run an AEO audit of what AI agents see on your site, fix it in PRs, ping IndexNow and keep dependency docs current, with llms.ink.
 author: lukax
 branding:
   icon: file-text
