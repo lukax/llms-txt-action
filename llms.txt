@@ -1,11 +1,15 @@
 # lukax/llms-txt-action
 
-> A GitHub Action that generates, commits, checks and reports on llms.txt files for websites, docs and repositories using the llms.ink API.
+> A GitHub Action that generates llms.txt and llms-full.txt for websites, docs or repos using the llms.ink API.
 
-The action modes include write, commit, pr, check, comment, aeo, context, inspect and indexnow. Commits and pull requests made with the default GITHUB_TOKEN do not trigger other workflows.
+Supports write, commit, pr, check, comment, aeo, context, inspect and indexnow modes, each with different permission requirements. An API key is optional.
 
 ## Start here
 
-- [README](https://raw.githubusercontent.com/lukax/llms-txt-action/HEAD/README.md)
+- [README](https://raw.githubusercontent.com/lukax/llms-txt-action/main/README.md)
+
+## Optional
+
+- [Changelog](https://raw.githubusercontent.com/lukax/llms-txt-action/main/CHANGELOG.md): Version history and changes to the action.
 
 <!-- Generated with https://llms.ink -->
