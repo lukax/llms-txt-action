@@ -31,7 +31,7 @@ inputs:
     description: 'Optional llms.ink API key (`lk_…`), sent as `Authorization: Bearer`. Gives the job its own daily quota instead of the runner''s shared IP quota. Use a secret, e.g. secrets.LLMS_INK_KEY.'
     default: ''
   generated:
-    description: 'Always generate, never copy the site''s own llms.txt (sends `native=0`). Set it to `true` when your /llms.txt is served from llms.ink.'
+    description: 'Always generate, never copy the site''s own llms.txt (sends `native=false`). Set it to `true` when your /llms.txt is served from llms.ink.'
     default: 'false'
   commit-message:
     description: Commit message in `commit`, `pr`, `context` and `autofix`; also the pull request title. Default `Update llms.txt` (`Fix agent access (llms.ink report)` with `autofix`, `Update dependency docs in .context` in `context` mode).

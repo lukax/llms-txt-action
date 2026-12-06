@@ -182,11 +182,11 @@ export function mockApi(repo = {}) {
         const fail = state.llmsFailures.shift();
         if (fail) return problem(fail.status, fail.code ?? 'error', fail.detail ?? `HTTP ${fail.status}`);
         const r = q.mode === 'full' ? state.full : state.llms;
-        return json(200, { url: q.url, kind: 'site', mode: q.mode, title: 'Acme', tokens: Math.ceil(r.text.length / 4), model: null, cached: q.fresh !== '1', generatedAt: '2026-11-14T00:00:00Z', ...r });
+        return json(200, { url: q.url, kind: 'site', mode: q.mode, title: 'Acme', tokens: Math.ceil(r.text.length / 4), model: null, cached: q.fresh !== 'true', generatedAt: '2026-11-14T00:00:00Z', ...r });
       }
       if (p.endsWith('/check') && method === 'POST') {
         if (state.checkPost) return state.checkPost(body, q);
-        return json(200, { ...state.check, site: q.base ?? null, url: q.base ? new URL('/llms.txt', q.base).href : null, llmsFull: q.links === '1' && q.base ? false : null });
+        return json(200, { ...state.check, site: q.base ?? null, url: q.base ? new URL('/llms.txt', q.base).href : null, llmsFull: q.links === 'true' && q.base ? false : null });
       }
       if (p.endsWith('/check')) return json(200, state.check);
       if (p.endsWith('/report')) return state.report ? json(200, { ...state.report, url: state.report.url ?? q.url }) : problem(404, 'not_found', 'No such endpoint');

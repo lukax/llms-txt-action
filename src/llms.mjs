@@ -51,11 +51,11 @@ async function request(path, params, { fetch, apiKey, sleep, api = API, source }
 
 /**
  * llms.txt (`mode: 'llms'`) or llms-full.txt (`mode: 'full'`) for a link.
- * `generated` sends native=0: always generate, never copy the site's own file (for sites whose /llms.txt is
+ * `generated` sends native=false: always generate, never copy the site's own file (for sites whose /llms.txt is
  * served from llms.ink).
  */
 export function generate(url, { mode = 'llms', fresh = false, generated = false }, deps) {
-  return request('llms', { url, mode, fresh: fresh ? '1' : '0', native: generated ? '0' : undefined }, deps);
+  return request('llms', { url, mode, fresh: String(fresh), native: generated ? 'false' : undefined }, deps);
 }
 
 /** The checker: format issues and broken links of the llms.txt the site publishes. */
@@ -68,7 +68,7 @@ export function check(url, deps) {
  * linked URLs and llms-full.txt next to `base`.
  */
 export function checkText(text, { base, links = false }, deps) {
-  return request('check', { base: base || undefined, links: links ? '1' : '0' }, deps, text);
+  return request('check', { base: base || undefined, links: String(links) }, deps, text);
 }
 
 /** Whether a check result should fail the job: any error, or any broken link. */

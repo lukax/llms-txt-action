@@ -194,15 +194,16 @@ async function llmsMode({ inputs, env, deps, log, annotate, summary, outputs, at
     }
   }
 
-  // Generate.
-  const gen = await generate(inputs.url, { mode: 'llms', fresh: inputs.fresh, generated: inputs.generated }, deps);
+  // A full build also refreshes its index. Read that index without forcing a second refresh.
+  const full = inputs.fullPath && inputs.mode !== 'comment'
+    ? await generate(inputs.url, { mode: 'full', fresh: inputs.fresh, generated: inputs.generated }, deps) : null;
+  const gen = await generate(inputs.url, { mode: 'llms', fresh: !full && inputs.fresh, generated: inputs.generated }, deps);
   outputs.tokens = String(gen.tokens);
   outputs.source = gen.source;
   outputs.pages = String(gen.pages);
   const files = { [inputs.path]: gen.text };
   log(`Generated llms.txt (${gen.source}, ${gen.pages} links, ~${gen.tokens} tokens)`);
-  if (inputs.fullPath && inputs.mode !== 'comment') {
-    const full = await generate(inputs.url, { mode: 'full', fresh: inputs.fresh, generated: inputs.generated }, deps);
+  if (full) {
     files[inputs.fullPath] = full.text;
     log(`Generated llms-full.txt (${full.source}, ${full.pages} pages, ~${full.tokens} tokens)`);
   }

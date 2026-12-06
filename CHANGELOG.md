@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.1 — 2026-12-06
+
+- Generation and local file checks now send the boolean flags accepted by the llms.ink API. Requesting both outputs with `fresh: true` refreshes the source once instead of hitting its refresh limit.
+
 ## 1.6.0 — 2026-11-18
 
 - `aeo` mode: `issue: true` keeps one issue labelled `llms-ink` open while the report has failures (warnings too with `aeo-fail-on: warn`), updated in place on every run and closed with a comment when they are gone. Off pull requests only; needs `issues: write`. New output `issue-url`. Existing behavior is unchanged without the input.

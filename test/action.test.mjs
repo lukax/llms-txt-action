@@ -70,7 +70,7 @@ test('write (default): same request and file as v1, outputs, summary', async () 
   assert.equal(r.ok, true);
   assert.equal(t.read('llms.txt'), LLMS_TXT);
   const [call] = llmsCalls(t.mock);
-  assert.deepEqual(call.query, { url: 'https://acme.test', mode: 'llms', fresh: '1' });
+  assert.deepEqual(call.query, { url: 'https://acme.test', mode: 'llms', fresh: 'true' });
   assert.equal(call.headers.authorization, undefined);
   assert.match(call.headers['user-agent'], /llms-txt-action/);
   assert.deepEqual(r.outputs, {
@@ -96,8 +96,8 @@ test('a workflow written by llms-ink init marks its llms.ink requests with sourc
   assert.deepEqual(llmsCalls(other.mock)[0].query, { url: 'https://acme.test' });
 });
 
-test('write: full-path, nested dirs, fresh false, generated, api key', async () => {
-  const t = setup({ path: 'public/llms.txt', 'full-path': 'public/llms-full.txt', fresh: 'false', generated: 'true', 'api-key': 'lk_abc' });
+test('write: fresh full-path refreshes only once, nested dirs, generated, api key', async () => {
+  const t = setup({ path: 'public/llms.txt', 'full-path': 'public/llms-full.txt', generated: 'true', 'api-key': 'lk_abc' });
   const r = await t.go();
   assert.equal(r.ok, true);
   assert.equal(t.read('public/llms-full.txt'), t.mock.state.full.text);
@@ -105,8 +105,8 @@ test('write: full-path, nested dirs, fresh false, generated, api key', async () 
   assert.deepEqual(
     calls.map((c) => c.query),
     [
-      { url: 'https://acme.test', mode: 'llms', fresh: '0', native: '0' },
-      { url: 'https://acme.test', mode: 'full', fresh: '0', native: '0' },
+      { url: 'https://acme.test', mode: 'full', fresh: 'true', native: 'false' },
+      { url: 'https://acme.test', mode: 'llms', fresh: 'false', native: 'false' },
     ],
   );
   assert.ok(calls.every((c) => c.headers.authorization === 'Bearer lk_abc'));
@@ -191,7 +191,7 @@ test('check (auto): lints the workspace file via POST with base and links, annot
   const [call] = llmsCalls(t.mock);
   assert.equal(call.method, 'POST');
   assert.equal(call.path, '/api/v0/check');
-  assert.deepEqual(call.query, { base: 'https://acme.test', links: '1' });
+  assert.deepEqual(call.query, { base: 'https://acme.test', links: 'true' });
   assert.equal(call.body, LLMS_TXT);
   assert.match(call.headers['content-type'], /^text\/markdown/);
   assert.equal(r.ok, false);
@@ -220,7 +220,7 @@ test('check: links=false, check-target live/file, bad target, missing file', asy
   t.write('llms.txt', LLMS_TXT);
   const noLinks = await t.go();
   assert.equal(noLinks.ok, true);
-  assert.deepEqual(llmsCalls(t.mock).at(-1).query, { base: 'https://acme.test', links: '0' });
+  assert.deepEqual(llmsCalls(t.mock).at(-1).query, { base: 'https://acme.test', links: 'false' });
   assert.match(noLinks.summary, /\| llms-full.txt \| Not checked \|/);
 
   t.env.INPUT_CHECK_TARGET = 'live';
