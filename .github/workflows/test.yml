@@ -62,6 +62,8 @@ jobs:
           path: out/llms.txt
           full-path: out/llms-full.txt
           generated: true
+          # Check both generated artifacts; the scheduled workflow exercises forced refresh.
+          fresh: false
       - name: Check the files
         env:
           SOURCE: ${{ steps.llms.outputs.source }}
