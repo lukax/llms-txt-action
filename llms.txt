@@ -2,14 +2,14 @@
 
 > A GitHub Action that generates llms.txt and llms-full.txt for websites, docs or repos using the llms.ink API.
 
-Supports write, commit, pr, check, comment, aeo, context, inspect and indexnow modes, each with different permission requirements. An API key is optional.
+Supports write, commit, pr, check, comment, aeo, context, inspect and indexnow modes, each with its own permissions. An API key is optional.
 
 ## Start here
 
 - [README](https://raw.githubusercontent.com/lukax/llms-txt-action/main/README.md)
 
-## Optional
+## Docs
 
-- [Changelog](https://raw.githubusercontent.com/lukax/llms-txt-action/main/CHANGELOG.md): Version history and changes to the action.
+- [Changelog](https://raw.githubusercontent.com/lukax/llms-txt-action/main/CHANGELOG.md): Version history of changes to the action.
 
 <!-- Generated with https://llms.ink -->
